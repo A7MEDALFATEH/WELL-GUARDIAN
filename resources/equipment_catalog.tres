@@ -1,0 +1,86 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/equipment_catalog.gd" id="1_catalog"]
+
+[resource]
+script = ExtResource("1_catalog")
+components = {
+	"casing": {
+		"name": ["Casing", "أنابيب التغليف"],
+		"function": ["A steel lining that supports the wellbore and provides a protected path for the completion.", "بطانة فولاذية تسند جدار البئر وتوفر ممراً محمياً لمعدات الإكمال."],
+		"operation": ["Connected steel joints form a continuous string. Cement placed outside the string helps secure it and isolate formations.", "تشكّل الوصلات الفولاذية سلسلة متصلة. ويساعد الإسمنت خارج السلسلة على تثبيتها وعزل الطبقات."],
+		"failure": ["Collapse can obstruct the well. A leak can allow fluid to enter or leave the intended flow path.", "قد يسدّ الانهيار البئر، وقد يسمح التسرّب للموائع بدخول مسار الجريان المقصود أو الخروج منه."],
+		"technical": ["Casing sees axial loads and pressure differences across its wall. The simplified model shows its relationship to the cement sheath and the inner tubing string.", "يتعرّض التغليف لأحمال محورية وفروق ضغط على جانبي جداره. ويبيّن النموذج المبسّط علاقته بغلاف الإسمنت وسلسلة أنابيب الإنتاج الداخلية."]
+	},
+	"cement": {
+		"name": ["Cement sheath", "غلاف الإسمنت"],
+		"function": ["Holds casing in place and helps keep fluids from moving between formations outside it.", "يثبّت التغليف ويساعد على منع انتقال الموائع بين الطبقات على امتداد الحيّز الخارجي."],
+		"operation": ["A slurry fills the space between the casing and the formation and hardens into a sheath.", "تملأ عجينة الإسمنت الفراغ بين التغليف والصخر ثم تتصلّب لتشكّل غلافاً."],
+		"failure": ["A channel in the sheath or a gap at its boundary can let unwanted fluid bypass a zone barrier.", "قد تسمح قناة في الغلاف أو فجوة عند حدوده للموائع غير المرغوبة بتجاوز عزل إحدى الطبقات."],
+		"technical": ["Zonal isolation depends on annular coverage and the integrity of the cement and its interfaces. The cutaway shows the casing, cement and formation as separate layers.", "يعتمد عزل الطبقات على تغطية الحيّز الحلقي وسلامة الإسمنت وسطوح التماس. ويُظهر المقطع التغليف والإسمنت والصخر في طبقات منفصلة."]
+	},
+	"perforations": {
+		"name": ["Perforations", "ثقوب الإنتاج"],
+		"function": ["Give reservoir fluids a route into the well from the selected rock interval.", "تمنح موائع المكمن مساراً إلى البئر من الجزء الصخري المختار."],
+		"operation": ["Short tunnels connect the well interior through the casing and cement to the reservoir rock.", "تصل أنفاق قصيرة داخل البئر بصخر المكمن عبر التغليف والإسمنت."],
+		"failure": ["Opening the wrong interval can bring unwanted water into the well. Restricted tunnels can reduce inflow.", "قد يؤدي فتح نطاق غير مناسب إلى دخول مياه غير مرغوبة. وقد يخفّض انسداد الثقوب تدفّق الموائع إلى البئر."],
+		"technical": ["Interval placement determines which formation fluids can reach the well. Tunnel geometry and damage near each tunnel affect the pressure loss needed for inflow.", "يحدّد موضع النطاق أيّ موائع الطبقة تستطيع بلوغ البئر. وتؤثر هندسة الأنفاق والضرر الصخري المحيط بها في فقد الضغط اللازم للتدفّق."]
+	},
+	"screen": {
+		"name": ["Sand screen", "مصفاة الرمل"],
+		"function": ["Lets fluids pass while restricting solid particles from entering the production stream.", "يسمح بمرور الموائع ويحدّ من دخول الجسيمات الصلبة إلى مجرى الإنتاج."],
+		"operation": ["Fluid passes through openings into a perforated support pipe. Larger grains collect outside the screen.", "تمرّ الموائع عبر فتحات إلى أنبوب داعم مثقّب، فيما تبقى الحبيبات الأكبر خارج الغربال."],
+		"failure": ["Plugging reduces flow. A damaged section can let sand enter and erode downstream equipment.", "يقلّل الانسداد التدفّق. وقد يسمح تلف جزء من الغربال بدخول الرمل وتآكل المعدات اللاحقة."],
+		"technical": ["The effective opening size and available flow area govern solids retention and pressure drop. Both can change as grains accumulate or wear the screen.", "يتحكّم مقاس الفتحات الفعلي ومساحة الجريان المتاحة في احتجاز المواد الصلبة وهبوط الضغط. وقد يتغيّران مع تراكم الحبيبات أو تآكل الغربال."]
+	},
+	"gravel": {
+		"name": ["Gravel pack", "حشوة الحصى"],
+		"function": ["Provides a permeable layer that keeps formation sand away from the screen.", "توفر طبقة منفذة تحجز رمل الطبقة قبل وصوله إلى الغربال."],
+		"operation": ["Fluids move through the spaces between selected gravel grains. The screen holds the gravel in place.", "تتحرّك الموائع في الفراغات بين حبيبات الحصى المختارة، ويحتجز الغربال الحصى في مكانه."],
+		"failure": ["Poor coverage can leave a path for sand. Plugging can create extra resistance and reduce production.", "قد يترك نقص التغطية مساراً لعبور الرمل. وقد يزيد الانسداد مقاومة الجريان ويخفّض الإنتاج."],
+		"technical": ["The gravel and screen work as a system. Gravel sizing balances retention of formation grains and permeability. The screen opening must retain the pack material.", "يعمل الحصى والغربال كنظام واحد. ويوازن مقاس الحصى بين احتجاز حبيبات الطبقة ونفاذية الجريان. ويجب أن تحتجز فتحات الغربال مادة الحشوة."]
+	},
+	"tubing": {
+		"name": ["Production tubing", "أنابيب الإنتاج"],
+		"function": ["Carries produced fluids from downhole to the surface.", "تنقل الموائع المنتجة من قاع البئر إلى السطح."],
+		"operation": ["Fluid travels inside the tubing string. Casing surrounds it and leaves an annular space between the two strings.", "تجري الموائع داخل سلسلة أنابيب الإنتاج، ويحيط بها التغليف مع وجود حيّز حلقي بين السلسلتين."],
+		"failure": ["A leak can let production fluid cross into the annulus. A restriction reduces the flow the string can carry.", "قد يسمح التسرّب بانتقال الموائع المنتجة إلى الحيّز الحلقي. ويقلّل التضييق كمية الجريان التي تستطيع الأنابيب نقلها."],
+		"technical": ["Internal diameter influences velocity and frictional pressure loss. Tubing integrity and packer isolation maintain separation from the tubing–casing annulus.", "يؤثّر القطر الداخلي في سرعة الجريان وفقد الضغط بالاحتكاك. وتحافظ سلامة الأنابيب وعزل الحابس على الفصل عن الحيّز الحلقي المحيط."]
+	},
+	"packer": {
+		"name": ["Production packer", "عازل الإنتاج"],
+		"function": ["Seals the space between the tubing and casing near the producing interval.", "يسدّ الفراغ بين أنابيب الإنتاج والتغليف قرب النطاق المنتج."],
+		"operation": ["A sealing element expands against the casing while the bore through the packer stays open for tubing flow.", "يتمدّد عنصر الإحكام حتى يلامس التغليف، بينما يظلّ المجرى الداخلي للحابس مفتوحاً لتدفّق الموائع عبر الأنابيب."],
+		"failure": ["Loss of the seal can allow pressure or fluid to pass into the annulus above the packer.", "قد يسمح فقد الإحكام بانتقال الضغط أو الموائع إلى الحيّز الحلقي أعلى الحابس."],
+		"technical": ["The sealing element supports differential pressure across the annulus. Anchoring components in many designs hold the assembly against axial loading.", "يتحمّل عنصر الإحكام فرق الضغط عبر الحيّز الحلقي. وتثبّت عناصر الترسية في كثير من التصاميم مجموعة الحابس إزاء الأحمال المحورية."]
+	},
+	"sssv": {
+		"name": ["Subsurface safety valve (SSSV)", "صمام الأمان تحت السطحي (SSSV)"],
+		"short_name": ["Safety valve (SSSV)", "صمام الأمان (SSSV)"],
+		"function": ["Provides a downhole barrier that can shut off flow through the tubing.", "يوفّر حاجزاً داخل البئر يستطيع إيقاف الجريان عبر أنابيب الإنتاج."],
+		"operation": ["The valve shown stays open while hydraulic control pressure is applied. Loss of that pressure lets the closure mechanism shut the flow path.", "يبقى الصمام المعروض مفتوحاً مع وجود ضغط التحكم الهيدروليكي. وعند فقد الضغط تغلق آلية الصمام مسار الجريان."],
+		"failure": ["A valve that fails to close loses a shutdown barrier. A valve that stays closed interrupts production.", "إذا تعذّر إغلاق الصمام يفقد البئر أحد حواجز الإيقاف. وإذا بقي مغلقاً يتوقّف الإنتاج."],
+		"technical": ["The game's SSSV represents a surface-controlled, fail-closed valve with a flapper. Closure isolates the tubing bore at the valve and leaves other possible flow paths to their own barriers.", "يمثّل صمام SSSV في اللعبة صماماً رفرافياً يُتحكَّم به من السطح ويغلق عند فقد ضغط التحكم. ويعزل الإغلاق مجرى الأنابيب عند الصمام، ولكل مسار آخر حواجزه الخاصة."]
+	},
+	"wellhead": {
+		"name": ["Wellhead", "رأس البئر"],
+		"function": ["Supports the casing and tubing strings and seals their connections at the surface.", "يسند سلاسل التغليف وأنابيب الإنتاج ويُحكم وصلاتها عند السطح."],
+		"operation": ["Hangers carry the strings inside the housing. Seals separate pressure-containing spaces and support the tree connection.", "تحمل المعلّقات السلاسل داخل الهيكل، وتفصل موانع التسرّب بين الحيّزات المضغوطة وتدعم وصلة شجرة الإنتاج."],
+		"failure": ["A seal or housing failure can cause leakage or loss of surface pressure containment.", "قد يؤدي تلف مانع تسرّب أو الهيكل إلى تسرّب أو فقد احتواء الضغط عند السطح."],
+		"technical": ["The wellhead transfers string loads through hangers and provides sealed interfaces for the tubing bore and annuluses. Its geometry is distinct from the valve assembly above.", "ينقل رأس البئر أحمال السلاسل عبر المعلّقات ويوفّر وصلات محكمة لمجرى الإنتاج والحيّزات الحلقية. ويختلف تركيبه عن مجموعة الصمامات فوقه."]
+	},
+	"tree": {
+		"name": ["Christmas tree", "شجرة الإنتاج"],
+		"function": ["Routes and isolates well flow at the surface.", "توجّه جريان البئر وتعزله عند السطح."],
+		"operation": ["Valves on the vertical bore and side outlets open or isolate flow paths. A production outlet leads to the flowline.", "تفتح الصمامات على المجرى الرأسي والمخارج الجانبية مسارات الجريان أو تعزلها. ويتصل مخرج الإنتاج بخط الجريان."],
+		"failure": ["A valve that cannot shut may remove a surface isolation option. External leaks can release pressurized fluid.", "قد يؤدي تعذّر إغلاق صمام إلى فقد إحدى وسائل العزل السطحي. وقد تطلق التسربات الخارجية موائع مضغوطة."],
+		"technical": ["Master valves isolate the main vertical bore. A production wing valve isolates the lateral production outlet. The choke regulates flow through the production path.", "تعزل الصمامات الرئيسية المجرى الرأسي، ويعزل صمام جناح الإنتاج المخرج الجانبي. وينظّم الخانق الجريان في مسار الإنتاج."]
+	},
+	"choke": {
+		"name": ["Production choke", "خانق الإنتاج"],
+		"function": ["Restricts surface flow so the production rate can be controlled.", "يقيّد الجريان عند السطح للتحكّم بمعدل الإنتاج."],
+		"operation": ["Fluid passes through a narrowed opening. Adjusting the opening changes the pressure drop and the flow rate.", "يمرّ المائع عبر فتحة ضيّقة. ويؤدي تعديل الفتحة إلى تغيير هبوط الضغط ومعدل الجريان."],
+		"failure": ["Erosion can enlarge the restriction and make flow harder to control. Plugging can cut the rate.", "قد يوسّع التآكل فتحة الخانق ويصعّب التحكّم بالجريان. وقد يقلّل الانسداد معدل الجريان."],
+		"technical": ["The choke changes wellhead backpressure and affects drawdown. Its response depends on upstream and downstream pressures, opening area and fluid properties.", "يغيّر الخانق الضغط الخلفي عند رأس البئر ويؤثّر في فرق ضغط السحب. وتعتمد استجابته على الضغط قبله وبعده ومساحة الفتحة وخواص الموائع."]
+	}
+}
